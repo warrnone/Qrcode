@@ -1,0 +1,23 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.map-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.map-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}

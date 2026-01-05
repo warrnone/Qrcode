@@ -1,0 +1,32 @@
+.leaflet-tooltip {
+  display: none !important;
+}
+
+.custom-tooltip {
+  position: absolute;
+  top: -48px;
+  left: -20px;
+  padding: 6px 12px;
+  background: white;
+  color: #222;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(5px);
+  transition: 0.2s ease;
+  pointer-events: none;
+}
+
+.marker-wrapper:hover .custom-tooltip {
+  opacity: 1;
+  transform: translateY(0px);
+}
+
+/* ย้ายปุ่ม Zoom → ขวา */
+.leaflet-top.leaflet-left {
+  left: unset !important;
+  right: 12px !important;
+}

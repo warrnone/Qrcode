@@ -1,0 +1,562 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* #region popup  add points  */
+dialog {
+  border: none;
+  padding: 0;
+  border-radius: 12px;
+  max-width: 420px;
+  width: 90%;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: dialogPop 0.25s ease;
+}
+
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* #endregion popup  add points  */
+
+
+/* --------------------------------------------------
+   🌈 THEME VARIABLES
+-------------------------------------------------- */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+/* --------------------------------------------------
+   🌟 BASE
+-------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* #region Leaflet Fix */
+
+/* --------------------------------------------------
+   ❗ IMPORTANT: Leaflet FIX (ทำให้ภาพไม่หาย)
+-------------------------------------------------- */
+.leaflet-container {
+  background: transparent !important;
+  outline: none !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+  /* ⭐ ปิด browser gesture ทั้งหมด - ให้ JS จัดการเอง */
+}
+
+/* ป้องกัน tile หาย */
+.leaflet-tile-pane,
+.leaflet-overlay-pane {
+  will-change: transform;
+}
+
+/* ป้องกัน browser pull-to-refresh */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* #endregion Leaflet Fix */
+
+/* --------------------------------------------------
+   QR Modal
+-------------------------------------------------- */
+.qr-wrapper svg {
+  display: block;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------
+   Animation
+-------------------------------------------------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+
+/* #region Cube Loader */
+/* --------------------------------------------------
+   Cube Loader
+-------------------------------------------------- */
+.cube-loader {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  transform-style: preserve-3d;
+  animation: cube-rotate 1.8s infinite linear;
+}
+
+.cube-top {
+  width: 60px;
+  height: 60px;
+  background: #2563eb;
+  transform: rotateX(90deg) translateZ(30px);
+  position: absolute;
+}
+
+.cube-wrapper {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cube-span {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: #3b82f6;
+  border: 3px solid #1e40af;
+}
+
+.cube-span:nth-child(1) {
+  transform: rotateY(0deg) translateZ(30px);
+}
+
+.cube-span:nth-child(2) {
+  transform: rotateY(180deg) translateZ(30px);
+}
+
+.cube-span:nth-child(3) {
+  transform: rotateY(90deg) translateZ(30px);
+}
+
+.cube-span:nth-child(4) {
+  transform: rotateY(-90deg) translateZ(30px);
+}
+
+@keyframes cube-rotate {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+
+  100% {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+/* #endregion  */
+
+
+/* ปิดปุ่มการ zoom  */
+.leaflet-control-zoom {
+  display: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===============================
+   🎖 Premium Mode Wrapper
+================================ */
+.map-3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 90px);
+  margin: 0 auto;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+/* ===============================
+   ⭐ Parallax Shadows (Layer 1–2)
+================================ */
+.map-3d-shadow-layer1,
+.map-3d-shadow-layer2 {
+  position: absolute;
+  inset: -40px;
+  border-radius: 40px;
+  z-index: -3;
+}
+
+.map-3d-shadow-layer1 {
+  background: radial-gradient(circle,
+      rgba(0, 0, 0, 0.25),
+      transparent 70%);
+  filter: blur(45px);
+}
+
+.map-3d-shadow-layer2 {
+  background: radial-gradient(circle,
+      rgba(0, 0, 0, 0.18),
+      transparent 80%);
+  filter: blur(90px);
+}
+
+/* ===============================
+   ⭐ Glass Reflection Layer
+================================ */
+.map-glass-reflection {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg,
+      rgba(255, 255, 255, 0.25),
+      transparent 70%);
+  mix-blend-mode: screen;
+  border-radius: 40px;
+  z-index: -1;
+}
+
+/* ===============================
+   ⭐ VisionOS Motion Noise
+================================ */
+.map-noise {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  z-index: -2;
+}
+
+/* ===============================
+   ⭐ Map Mask (three layers DOF)
+================================ */
+.map-3d-mask {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 35px;
+
+  mask-image: radial-gradient(circle at center,
+      black 75%,
+      rgba(0, 0, 0, 0.8) 85%,
+      transparent 100%);
+
+  /* transform: translateZ(10px) rotateX(3deg); */
+  /* transition: transform 0.4s cubic-bezier(0.1, 0.9, 0.2, 1.2); */
+}
+
+
+/* #region Telephone */
+
+/* ⭐ Style Phone Input */
+.PhoneInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.PhoneInputInput {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.PhoneInputInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.PhoneInputCountry {
+  display: flex;
+  align-items: center;
+}
+
+.PhoneInputCountrySelect {
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: white;
+}
+
+
+/* #endregion Telephone */
+
+
+/* ⭐ Style React Quill */
+.ql-container {
+  min-height: 120px;
+  font-size: 16px;
+}
+
+.ql-editor {
+  min-height: 100px;
+}
+
+.ql-toolbar {
+  border-radius: 6px 6px 0 0;
+  background: #f9fafb;
+}
+
+.ql-container {
+  border-radius: 0 0 6px 6px;
+}
+
+/* #region Style Phone Input */
+.PhoneInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.PhoneInputInput {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.PhoneInputInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* #endregion Style Phone Input */
+
+
+/* #region Scoll bar  go/page.jsx*/
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slide-left {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-left {
+  animation: slide-left 0.3s ease-out;
+}
+
+/* #endregion Scoll bar  go/page.jsx*/
+
+
+/* #region loading รูปและวีดีโอ */
+
+.skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 100%);
+  animation: shimmer 1.3s infinite;
+}
+
+@keyframes shimmer {
+  from {
+    left: -100%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+/* #endregion loading รูปและวีดีโอ */
+
+
+/* #region ปุ่ม select category หน้า visit */
+
+
+/* 🌊 Ripple Effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0);
+  animation: ripple-animation 600ms ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 🎈 Floating Bubble Effect */
+@keyframes bubble-float {
+  0% {
+    transform: translateY(6px) scale(0.8);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translateY(-2px) scale(1);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(6px) scale(0.8);
+    opacity: 0.2;
+  }
+}
+
+.animate-bubble {
+  animation: bubble-float 2.8s infinite ease-in-out;
+}
+
+/* #endregion ปุ่ม select category หน้า visit */
+
+
+/* #region Book now */
+
+@keyframes bookPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.45);
+  }
+
+  70% {
+    box-shadow: 0 0 0 14px rgba(255, 140, 0, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 140, 0, 0);
+  }
+}
+
+.animate-book-pulse {
+  animation: bookPulse 2.6s ease-out infinite;
+}
+
+/* #endregion Book now */
+
+
+/* #region You are here */
+ .you-are-here-pulse {
+  width: 18px;
+  height: 18px;
+  background: #1e90ff;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 0 rgba(30,144,255, 0.6);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(30,144,255, 0.6); }
+  70%  { box-shadow: 0 0 0 16px rgba(30,144,255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(30,144,255, 0); }
+}
+/* #endregion You are here */
